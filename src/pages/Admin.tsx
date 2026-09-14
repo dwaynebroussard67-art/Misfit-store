@@ -6,7 +6,6 @@ import {
   defaultSizesForType,
   formatFileSize,
   formatMoney,
-  isAdminPasswordConfigured,
   makeProductArtwork,
   type Product,
   type ProductSize,
@@ -86,8 +85,9 @@ export default function Admin() {
     updateProduct,
     createProduct,
     deleteProduct,
-    resetProducts,
+    refreshProducts,
     orders,
+    refreshOrders,
     updateOrderStatus,
     vaultFiles,
     addVaultFile,
@@ -98,8 +98,10 @@ export default function Admin() {
   } = useAppData();
 
   const [activeTab, setActiveTab] = useState<AdminTab>("products");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ProductFormState>(createEmptyForm());
   const [message, setMessage] = useState<string | null>(null);
@@ -111,19 +113,24 @@ export default function Admin() {
     () => [...products].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
     [products],
   );
-  const configuredPassword = isAdminPasswordConfigured();
 
   const persistMessage = (value: string) => {
     setMessage(value);
     window.setTimeout(() => setMessage(null), 2200);
   };
 
-  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
+  // Supabase email/password is the only real gate here — the old single-field
+  // "local password" form called loginAdmin(password), which the context reads
+  // as (email, password), so it could never sign anyone in.
+  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setLoggingIn(true);
 
-    const success = loginAdmin(password);
-    if (!success) {
-      setLoginError("Login failed. Configure a local admin password or connect real auth before production use.");
+    const result = await loginAdmin(email.trim(), password);
+    setLoggingIn(false);
+
+    if (!result.ok) {
+      setLoginError(result.error || "Sign-in failed. The owner user must exist in Supabase → Authentication → Users.");
       return;
     }
 
@@ -202,15 +209,15 @@ export default function Admin() {
     updateProduct({ ...product, featured: !product.featured });
   };
 
-  const handleReset = () => {
-    if (!window.confirm("Reset the catalog to the default 20 seeded products?")) {
-      return;
-    }
-
-    resetProducts();
+  // There is no "reset to defaults" any more: the catalog lives in Supabase and
+  // the seed is sql/seed-catalog.sql, generated from catalog/manifest.json.
+  // Destructive reset belongs in that file, not behind a confirm() in the UI.
+  const handleReload = async () => {
+    await refreshProducts();
+    await refreshOrders();
     setEditingId(null);
     setForm(createEmptyForm());
-    persistMessage("Catalog reset to defaults.");
+    persistMessage("Re-read the catalog from the database.");
   };
 
   const handleVaultUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -255,29 +262,44 @@ export default function Admin() {
           <p className="eyebrow">Command Center</p>
           <h1 className="section-title">Admin access</h1>
           <p className="muted">
-            This route is still a local demo gate. Replace it with Supabase or another server-side auth system before
-            trusting it with real writes.
+            Sign in with the owner Supabase user (the same one the &#9874; Owner link on the storefront uses). Rows are
+            writable only for the authenticated role — RLS decides, not this form.
           </p>
 
           <form className="login-form" onSubmit={handleLogin}>
+            <div className="field">
+              <label htmlFor="admin-email">Email</label>
+              <input
+                id="admin-email"
+                type="email"
+                autoComplete="username"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="the owner address you added in Supabase"
+              />
+            </div>
             <div className="field">
               <label htmlFor="admin-password">Password</label>
               <input
                 id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder={configuredPassword ? "Configured locally" : "Fallback local password is active"}
+                placeholder="Supabase password"
               />
             </div>
-            <button type="submit" className="btn-armory">
-              Enter command center
+            <button type="submit" className="btn-armory" disabled={loggingIn || !email || !password}>
+              {loggingIn ? "Checking..." : "Enter command center"}
             </button>
           </form>
 
           <div className="warning-card">
             <ShieldAlert size={16} />
-            <p>Client-side auth is not security. Anyone can bypass a static admin gate without server enforcement.</p>
+            <p>
+              Keep the service-role key out of this app. It belongs in Vercel env vars for api/checkout and the webhook
+              only — a key the browser can read can be extracted and used to write anything.
+            </p>
           </div>
 
           {loginError ? <div className="toast error">{loginError}</div> : null}
@@ -295,9 +317,9 @@ export default function Admin() {
             <h1 className="section-title">Manage products, orders, and vault files</h1>
           </div>
           <div className="drawer-actions compact-actions">
-            <button type="button" className="btn-subtle" onClick={handleReset}>
+            <button type="button" className="btn-subtle" onClick={handleReload}>
               <RotateCcw size={15} />
-              Reset products
+              Reload from DB
             </button>
             <button type="button" className="btn-gold" onClick={logoutAdmin}>
               <LogOut size={15} />

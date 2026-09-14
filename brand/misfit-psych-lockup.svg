@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4500" height="5400" viewBox="0 0 4500 5400">
+<defs>
+<linearGradient id="misfitGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d4a91e"/><stop offset="72%" stop-color="#d4a91e"/><stop offset="100%" stop-color="#cc2200"/></linearGradient>
+</defs>
+<rect x="248" y="248" width="4004" height="4904" fill="none" stroke="#d4a91e" stroke-width="12"/>
+<rect x="288" y="288" width="3924" height="4824" fill="none" stroke="#d4a91e" stroke-width="5" opacity="0.72"/>
+<text x="434.0" y="2044" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">M</text>
+<text x="1917.0" y="2044" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">I</text>
+<text x="2581.0" y="2044" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">S</text>
+<rect x="3533.0" y="1611.8" width="394" height="79" rx="19.8" fill="#d4a91e"/>
+<text x="434.0" y="3278" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">F</text>
+<text x="1408.0" y="3278" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">I</text>
+<text x="2072.0" y="3278" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="1282" fill="url(#misfitGold)">T</text>
+<text x="1313.0" y="3980" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="365" fill="#8b0000">P</text>
+<text x="1696.6" y="3980" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="365" fill="#8b0000">S</text>
+<text x="2070.3" y="3980" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="365" fill="#8b0000">Y</text>
+<text x="2440.9" y="3980" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="365" fill="#8b0000">C</text>
+<text x="2841.5" y="3980" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="365" fill="#8b0000">H</text>
+<text x="351.0" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">O</text>
+<text x="513.1" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">N</text>
+<text x="673.2" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">E</text>
+<text x="900.3" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">K</text>
+<text x="1051.4" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">I</text>
+<text x="1143.5" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">N</text>
+<text x="1303.5" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">G</text>
+<text x="1461.6" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">,</text>
+<text x="1643.8" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">O</text>
+<text x="1805.9" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">N</text>
+<text x="1965.9" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">E</text>
+<text x="2193.1" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">B</text>
+<text x="2342.2" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">L</text>
+<text x="2473.2" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">O</text>
+<text x="2635.3" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">O</text>
+<text x="2797.4" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">D</text>
+<text x="2956.5" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">,</text>
+<text x="3138.6" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">O</text>
+<text x="3300.7" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">N</text>
+<text x="3460.8" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">E</text>
+<text x="3687.9" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">W</text>
+<text x="3887.0" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">A</text>
+<text x="4038.1" y="4291" font-family="DejaVuSerif-Bold, serif" font-weight="bold" font-size="146" fill="#efe7d6">R</text>
+</svg>

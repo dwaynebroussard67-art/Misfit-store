@@ -1,0 +1,8 @@
+{
+  "name": "misfit-print-ready",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Batch prepress: upscale vault art to Printify-ready 300dpi masters + storefront thumbs + catalog manifest.",
+  "dependencies": { "sharp": "^0.33.5" }
+}

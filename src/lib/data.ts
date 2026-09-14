@@ -18,7 +18,12 @@ import type {
 // ---- Row shapes coming back from Supabase ----
 interface ProductRow {
   id: string;
-  title: string;
+  // The live DB has been created from two different migrations, so the display
+  // name has landed in `title` on some and `name` on others (schema.sql and the
+  // api/ functions use `name`, this file used `title`). Read both and take
+  // whichever exists — a missing column must not silently empty the Hall.
+  title?: string | null;
+  name?: string | null;
   description: string | null;
   price_cents: number;
   product_type: string | null;
@@ -39,7 +44,7 @@ interface VariantRow {
 function rowToProduct(row: ProductRow, sizes: ProductSize[]): Product {
   return {
     id: row.id,
-    name: row.title,
+    name: row.title ?? row.name ?? 'Untitled piece',
     description: row.description ?? '',
     price: (row.price_cents ?? 0) / 100, // UI uses dollars
     type: (row.product_type as ProductType) ?? 'Other',
@@ -57,9 +62,10 @@ function rowToProduct(row: ProductRow, sizes: ProductSize[]): Product {
 export async function fetchProducts(): Promise<Product[]> {
   const { data: products, error } = await supabase
     .from('store_products')
-    .select(
-      'id, title, description, price_cents, product_type, category, image_url, back_image_url, featured, status, printify_product_id, created_at',
-    )
+    // select('*') on purpose: an explicit column list 42703s the moment one
+    // column name differs between environments, and the storefront then shows
+    // an empty Hall with no visible error.
+    .select('*')
     .order('created_at', { ascending: true });
 
   if (error) {
@@ -87,7 +93,14 @@ export async function fetchProducts(): Promise<Product[]> {
   }
 
   return (products as ProductRow[]).map((row) =>
-    rowToProduct(row, sizesByProduct.get(row.id) ?? []),
+    rowToProduct(
+      row,
+      // store_variants is authoritative; the legacy sizes[] column is the
+      // fallback so a product never renders with no size choices at all.
+      sizesByProduct.get(row.id)?.length
+        ? (sizesByProduct.get(row.id) as ProductSize[])
+        : (((row as unknown as { sizes?: string[] }).sizes ?? []) as ProductSize[]),
+    ),
   );
 }
 

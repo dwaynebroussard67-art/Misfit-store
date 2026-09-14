@@ -7,10 +7,8 @@ import { useMemo, useState } from "react";
 
 export function Cart() {
   const { items, open, closeCart, subtotal, incrementItem, decrementItem, removeItem, clearCart } = useCart();
-  const { products, createOrder } = useAppData();
+  const { products } = useAppData();
   const [email, setEmail] = useState("");
-
-  const storeUrl = import.meta.env.VITE_STORE_URL?.trim() ?? "";
 
   const productMap = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
 

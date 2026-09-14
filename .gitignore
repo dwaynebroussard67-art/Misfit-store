@@ -9,3 +9,11 @@ dist/
 # TypeScript build output (noEmit should prevent these, but guard anyway)
 *.d.ts
 !src/vite-env.d.ts
+
+# print-ready tool: local deps + generated rasters (regenerable, and Printify
+# wants them uploaded, not committed)
+tools/print-ready/node_modules/
+out/
+staging/
+*.tmp.png
+.DS_Store

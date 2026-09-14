@@ -1,9 +1,17 @@
 import { supabase } from '@/lib/supabase';
 import type { Product } from '@/lib/store';
 
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+
 function productToRow(p: Product) {
+  // slug is the catalog key build-catalog.mjs upserts on — write it here too or
+  // a hand-created product and a re-seeded product become two rows.
+  // `title` is deliberately NOT written: on the live table it is a generated
+  // copy of `name`, and writing a generated column is an error.
   return {
-    title: p.name,
+    slug: slugify(p.name),
+    name: p.name,
     description: p.description ?? '',
     price_cents: Math.round(p.price * 100),
     product_type: p.type,

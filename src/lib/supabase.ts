@@ -12,4 +12,6 @@ if (!url || !anonKey) {
   console.error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY');
 }
 
-export const supabase = createClient(url, anonKey);
+export const supabaseConfigured = Boolean(url && anonKey && !url.includes('your-project'));
+
+export const supabase = createClient(url || 'http://localhost', anonKey || '');

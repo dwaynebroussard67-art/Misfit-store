@@ -9,7 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "tools:install": "npm --prefix tools/print-ready install",
+    "catalog:check": "node tools/print-ready/prep.mjs --in public/images --check --preset dtg-4500",
+    "catalog:prep": "node tools/print-ready/prep.mjs",
+    "catalog:build": "node tools/print-ready/build-catalog.mjs --write-public"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
